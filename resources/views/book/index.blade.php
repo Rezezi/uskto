@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Product Management</title>
+    <title>Admin - Book Management</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
@@ -25,7 +25,6 @@
             background: #fff;
             border-radius: 15px;
             box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 0.8s ease-in-out;
         }
 
         h1 {
@@ -33,7 +32,6 @@
             margin-bottom: 30px;
             color: #007bff;
             font-weight: bold;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
 
         .btn-primary {
@@ -43,12 +41,10 @@
             border-radius: 30px;
             font-weight: bold;
             transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
 
         .btn-primary:hover {
             background: linear-gradient(135deg, #6610f2, #007bff);
-            transform: translateY(-3px);
         }
 
         .alert {
@@ -57,7 +53,6 @@
             background: linear-gradient(135deg, #d4edda, #c3e6cb);
             color: #155724;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
         table {
@@ -78,7 +73,6 @@
             padding: 15px 20px;
             text-align: left;
             border-bottom: 2px solid #e9ecef;
-            transition: all 0.3s ease;
         }
 
         table tbody tr {
@@ -87,7 +81,6 @@
 
         table tbody tr:hover {
             background: #e9ecef;
-            transform: scale(1.02);
         }
 
         .btn-warning {
@@ -95,12 +88,6 @@
             color: #fff;
             border-radius: 30px;
             padding: 8px 16px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-warning:hover {
-            background: linear-gradient(135deg, #fd7e14, #ffc107);
-            transform: translateY(-3px);
         }
 
         .btn-danger {
@@ -108,48 +95,17 @@
             color: #fff;
             border-radius: 30px;
             padding: 8px 16px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-danger:hover {
-            background: linear-gradient(135deg, #e55353, #dc3545);
-            transform: translateY(-3px);
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        @media (max-width: 768px) {
-            table {
-                font-size: 14px;
-            }
-
-            .btn-primary,
-            .btn-warning,
-            .btn-danger {
-                font-size: 14px;
-                padding: 8px 15px;
-            }
         }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <h1>Product Management</h1>
-        <a href="{{ route('products.create') }}" class="btn btn-primary mb-3">Add New Product</a>
+        <h1>Book Management</h1>
+        <a href="{{ route('book.create') }}" class="btn btn-primary mb-3">Add New Book</a>
 
         @if(session('success'))
-        <div class="alert">{{ session('success') }}</div>
+            <div class="alert">{{ session('success') }}</div>
         @endif
 
         <table class="table table-hover">
@@ -157,29 +113,35 @@
                 <tr>
                     <th>ID</th>
                     <th>Image</th>
-                    <th>Name</th>
+                    <th>Title</th>
                     <th>Category</th>
-                    <th>Price</th>
+                    <th>Author</th>
+                    <th>Price (Rp)</th>
                     <th>Stock</th>
                     <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach($products as $product)
+                @foreach($books as $book)
                 <tr>
-                    <td>{{ $product->id }}</td>
+                    <td>{{ $book->id }}</td>
                     <td>
-                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
-                            style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                        @if($book->image)
+                            <img src="{{ asset('storage/' . $book->image) }}" alt="{{ $book->title }}"
+                                style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                        @else
+                            <span>No Image</span>
+                        @endif
                     </td>
-                    <td>{{ $product->name }}</td>
-                    <td>{{ $product->category }}</td>
-                    <td>${{ number_format($product->price, 2) }}</td>
-                    <td>{{ $product->stock }}</td>
+                    <td>{{ $book->title }}</td>
+                    <td>{{ $book->category->name ?? '-' }}</td>
+                    <td>{{ $book->author }}</td>
+                    <td>Rp {{ number_format($book->price, 0, ',', '.') }}</td>
+                    <td>{{ $book->stock }}</td>
                     <td>
-                        <a href="{{ route('products.edit', $product->id) }}" class="btn btn-warning">Edit</a>
-                        <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display:inline;"
-                            onsubmit="return confirmDelete()">
+                        <a href="{{ route('book.edit', $book->id) }}" class="btn btn-warning">Edit</a>
+                        <form action="{{ route('book.destroy', $book->id) }}" method="POST" style="display:inline;"
+                            onsubmit="return confirm('Yakin hapus buku ini?')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger">Delete</button>
@@ -190,14 +152,6 @@
             </tbody>
         </table>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-        function confirmDelete() {
-            return confirm('Are you sure you want to delete this product? This action cannot be undone.');
-        }
-    </script>
 </body>
 
 </html>

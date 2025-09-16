@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 class CreateCartsTable extends Migration
 {
     /**
-     * Run the migrations.
+     * Jalankan migrasi untuk membuat tabel 'carts'.
      *
      * @return void
      */
@@ -15,15 +15,15 @@ class CreateCartsTable extends Migration
     {
         Schema::create('carts', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Assumes you have a users table
-            $table->foreignId('product_id')->constrained()->onDelete('cascade'); // Assumes you have a products table
-            $table->integer('quantity')->default(1); // Default to 1 if not specified
+            $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Relasi ke users
+            $table->foreignId('book_id')->constrained()->onDelete('cascade'); // Relasi ke books
+            $table->integer('quantity')->default(1); // Default 1 jika tidak ditentukan
             $table->timestamps();
         });
     }
 
     /**
-     * Reverse the migrations.
+     * Hapus tabel 'carts' jika migrasi di-rollback.
      *
      * @return void
      */

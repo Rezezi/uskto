@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
+use App\Models\Book;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,25 +13,25 @@ class UserController extends Controller
     // Menampilkan halaman utama untuk user
     public function index()
     {
-        $products = Product::all(); // Mengambil semua produk
-        return view('user.home', compact('products'));
+        $book = Book::all(); // Mengambil semua buku
+        return view('user.home', compact('book'));
     }
 
-    // Menambahkan produk ke keranjang
+    // Menambahkan buku ke keranjang
     public function addToCart(Request $request, $id)
     {
-        $product = Product::findOrFail($id);
+        $book = Book::findOrFail($id);
 
-        // Logika untuk menambahkan produk ke keranjang (misalnya disimpan di sesi atau database)
+        // Logika untuk menambahkan buku ke keranjang (disimpan di sesi)
         $cart = session()->get('cart', []);
         $cart[$id] = [
-            'name' => $product->name,
-            'price' => $product->price,
+            'name' => $book->name,
+            'price' => $book->price,
             'quantity' => $request->quantity ?? 1,
         ];
         session()->put('cart', $cart);
 
-        return redirect()->route('user.cart')->with('success', 'Produk berhasil ditambahkan ke keranjang!');
+        return redirect()->route('user.cart')->with('success', 'Buku berhasil ditambahkan ke keranjang!');
     }
 
     // Melihat isi keranjang
@@ -41,7 +41,7 @@ class UserController extends Controller
         return view('user.cart', compact('cart'));
     }
 
-    // Checkout produk di keranjang
+    // Checkout buku di keranjang
     public function checkout()
     {
         $cart = session()->get('cart', []);
@@ -67,27 +67,27 @@ class UserController extends Controller
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi gambar upload
         ]);
 
-        $user = Auth::user();
+        $user = User::findOrFail(Auth::id());
 
-        // Update name and email
+        // Update name dan email
         $user->name = $request->name;
         $user->email = $request->email;
 
         // Handle avatar upload
         if ($request->hasFile('avatar')) {
-            // Store the new avatar
+            // Simpan avatar baru
             $avatarPath = $request->file('avatar')->store('avatars', 'public');
-            
-            // Delete old avatar if exists
+
+            // Hapus avatar lama jika ada
             if ($user->avatar && Storage::exists('public/' . $user->avatar)) {
                 Storage::delete('public/' . $user->avatar);
             }
 
-            // Update avatar path
+            // Update path avatar
             $user->avatar = $avatarPath;
         }
 
-        // Save changes
+        // Simpan perubahan
         $user->save();
 
         return redirect()->route('user.profile')->with('success', 'Profil berhasil diperbarui!');

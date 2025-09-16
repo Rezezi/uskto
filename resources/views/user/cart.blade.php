@@ -8,22 +8,22 @@
     <div class="row">
         @foreach(session('cart') as $id => $item)
         @php
-            // Ambil produk berdasarkan ID
-            $product = \App\Models\Product::find($id);
+            // Ambil buku berdasarkan ID
+            $book = \App\Models\Book::find($id);
         @endphp
 
         <div class="col-12 mb-4">
             <div class="card shadow-sm">
                 <div class="row g-0">
                     <div class="col-md-4">
-                        <!-- Gambar produk -->
-                        <img src="{{ asset('storage/' . $product->image) }}" class="img-fluid rounded-start" alt="{{ $product->name }}" style="height: 200px; object-fit: cover;">
+                        <!-- Gambar buku -->
+                        <img src="{{ asset('storage/' . $book->photo) }}" class="img-fluid rounded-start" alt="{{ $book->title }}" style="height: 200px; object-fit: cover;">
                     </div>
                     <div class="col-md-8">
                         <div class="card-body d-flex flex-column">
-                            <h5 class="card-title text-primary">{{ $product->name }}</h5>
-                            <p class="card-text text-muted">{{ Str::limit($product->description, 100) }}</p>
-                            <p class="text-success fw-bold">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
+                            <h5 class="card-title text-primary">{{ $book->title }}</h5>
+                            <p class="card-text text-muted">{{ Str::limit($book->description, 100) }}</p>
+                            <p class="text-success fw-bold">Rp {{ number_format($book->price, 0, ',', '.') }}</p>
 
                             <div class="d-flex justify-content-between align-items-center mt-auto">
                                 <div class="d-flex align-items-center">

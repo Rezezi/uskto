@@ -4,7 +4,7 @@
 <div class="container">
     <!-- Bagian Header -->
     <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
-        <h4 class="fw-bold text-primary mb-0">Zezistore</h4>
+        <h4 class="fw-bold text-primary mb-0">zezibook</h4>
         <div class="d-flex align-items-center">
             <!-- Keranjang Belanja -->
             <a href="{{ url('/cart') }}" class="me-3 text-decoration-none position-relative">
@@ -61,19 +61,19 @@
 
     <!-- Daftar Produk -->
     <div class="row mt-4">
-        @forelse ($products as $product)
+        @forelse ($book as $item)
         <div class="col-12 col-md-6 col-lg-4 mb-4">
             <div class="card shadow-lg border-0 h-100">
-                <img src="{{ asset('storage/' . $product->image) }}" class="card-img-top" alt="{{ $product->name }}" style="height: 200px; object-fit: cover; border-radius: 10px;">
+                <img src="{{ asset('storage/' . $item->image) }}" class="card-img-top" alt="{{ $item->name }}" style="height: 200px; object-fit: cover; border-radius: 10px;">
                 <div class="card-body d-flex flex-column">
-                    <h5 class="card-title text-primary fw-bold">{{ $product->name }}</h5>
-                    <p class="card-text text-muted">{{ Str::limit($product->description, 100) }}</p>
-                    <p class="text-success fw-bold">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
-                    <form action="{{ route('user.add_to_cart', $product->id) }}" method="POST" class="mt-auto">
+                    <h5 class="card-title text-primary fw-bold">{{ $item->name }}</h5>
+                    <p class="card-text text-muted">{{ Str::limit($item->description, 100) }}</p>
+                    <p class="text-success fw-bold">Rp {{ number_format($item->price, 0, ',', '.') }}</p>
+                    <form action="{{ route('user.add_to_cart', $item->id) }}" method="POST" class="mt-auto">
                         @csrf
                         <div class="mb-3">
-                            <label for="quantity_{{ $product->id }}" class="form-label">Jumlah</label>
-                            <input type="number" name="quantity" id="quantity_{{ $product->id }}" class="form-control" min="1" value="1">
+                            <label for="quantity_{{ $item->id }}" class="form-label">Jumlah</label>
+                            <input type="number" name="quantity" id="quantity_{{ $item->id }}" class="form-control" min="1" value="1">
                         </div>
                         <button type="submit" class="btn btn-primary w-100 py-2">Tambah ke Keranjang</button>
                     </form>

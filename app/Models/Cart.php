@@ -9,7 +9,7 @@ class Cart extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'product_id', 'quantity'];
+    protected $fillable = ['user_id', 'book_id', 'quantity'];
 
     // Relasi ke model User
     public function user()
@@ -17,9 +17,9 @@ class Cart extends Model
         return $this->belongsTo(User::class);
     }
 
-    // Relasi ke model Product
-    public function product()
+    // Relasi ke model Book
+    public function book()
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Book::class);
     }
 }

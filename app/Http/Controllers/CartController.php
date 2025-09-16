@@ -12,7 +12,7 @@ class CartController extends Controller
         $cart = session('cart', []);
         $cart[$id] = [
             'quantity' => $request->quantity,
-            'product_id' => $id
+            'book_id' => $id
         ];
 
         session(['cart' => $cart]);

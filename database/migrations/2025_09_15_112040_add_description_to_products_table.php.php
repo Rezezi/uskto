@@ -11,17 +11,17 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('books', function (Blueprint $table) {
             $table->text('description')->nullable();
         });
     }
-    
+
     public function down()
     {
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('books', function (Blueprint $table) {
             $table->dropColumn('description');
         });
     }
-    
-    
+
+
 };
